@@ -747,3 +747,84 @@ a:focus-visible, button:focus-visible {
   .mobilebar__btn--ghost { border: 1px solid var(--line-strong); }
   body { padding-bottom: 68px; }
 }
+
+/* ---------- motion ---------- */
+
+.topbar { transition: background-color 0.3s ease, border-color 0.3s ease; }
+.topbar.is-scrolled {
+  background: rgba(12, 22, 20, 0.97);
+  border-bottom-color: var(--line-strong);
+}
+
+.band__price b,
+.price__val b {
+  font: inherit;
+  letter-spacing: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.price__from {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.fact__num[data-count] { font-variant-numeric: tabular-nums; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+.hero__shot.reveal { transform: translateY(14px); }
+.hero__shot .shot {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+.hero__shot.is-in .shot { clip-path: inset(0 0 0 0); }
+
+.section__head h2 {
+  position: relative;
+  padding-bottom: 14px;
+}
+.section__head h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+.section__head.is-in h2::after { transform: scaleX(1); }
+
+.place__shots .shot {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+.place__shots .shot.is-in { clip-path: inset(0 0 0 0); }
+
+.joblist li,
+.price__row,
+.step,
+.review,
+.contact__row {
+  transition: border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-in,
+  .hero__shot.reveal { opacity: 1; transform: none; transition: none; }
+  .hero__shot .shot,
+  .place__shots .shot { clip-path: none; transition: none; }
+  .section__head h2::after { transform: none; transition: none; }
+}
